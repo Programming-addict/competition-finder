@@ -20,7 +20,8 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+// `getAnalytics` touches `window` and must only run on the client.
+export const analytics = typeof window !== "undefined" ? getAnalytics(app) : null;
 
 // Auth
 export const auth = getAuth(app);
